@@ -15,3 +15,8 @@ node_modules
 .DS_Store
 .vercel
 data.db
+
+# Local tooling state (no versionar)
+.pi/kela/
+.obsidian/workspace.json
+next-env.d.ts
