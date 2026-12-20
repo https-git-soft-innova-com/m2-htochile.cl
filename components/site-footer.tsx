@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { Logo } from "@/components/logo"
+import { openCookiePanel } from "@/components/cookie-consent"
 import { industries, productCategories } from "@/lib/site-data"
 
 const socials = [
@@ -110,8 +111,11 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-sm text-white/60 sm:flex-row">
           <p>© {new Date().getFullYear()} HTO Chile. Todos los derechos reservados.</p>
-          <div className="flex gap-6">
-            <Link href="#" className="hover:text-accent">Política de Privacidad</Link>
+          <div className="flex flex-wrap gap-6">
+            <button type="button" onClick={openCookiePanel} className="hover:text-accent">
+              Configurar cookies
+            </button>
+            <Link href="/cookies" className="hover:text-accent">Cookies</Link>
             <Link href="#" className="hover:text-accent">Términos y Condiciones</Link>
           </div>
         </div>

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { BibliotecaModal, type BibliotecaFormData } from "@/components/biblioteca-modal"
 import { useState } from "react"
 import emailjs from "@emailjs/browser"
+import { trackEvent } from "@/lib/tracking"
 
 const EMAILJS_SERVICE = "service_6dqm8o9"
 const EMAILJS_TEMPLATE = "template_57cl8wb"
@@ -32,6 +33,8 @@ export default function ProductoPage() {
     )
   }
 
+  const selectedProduct = product
+
   async function handleDownload(data: BibliotecaFormData) {
     setDownloading(true)
     try {
@@ -43,7 +46,7 @@ export default function ProductoPage() {
           empresa: data.empresa,
           email: data.email,
           celular: data.celular,
-          documento_key: product.documentKey || `ficha-tecnica-${product.slug}`,
+          documento_key: selectedProduct.documentKey || `ficha-tecnica-${selectedProduct.slug}`,
         }),
       })
       await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
@@ -52,25 +55,21 @@ export default function ProductoPage() {
         empresa: data.empresa,
         email: data.email,
         celular: data.celular,
-        documento: `Ficha Técnica - ${product.name}`,
-        mensaje: `Solicitud de ficha técnica del producto: ${product.name} (${product.brand})`,
+        documento: `Ficha Técnica - ${selectedProduct.name}`,
+        mensaje: `Solicitud de ficha técnica del producto: ${selectedProduct.name} (${selectedProduct.brand})`,
       }, EMAILJS_KEY)
     } catch (e) {
       console.error(e)
     }
     // GTM event
-    if (typeof window !== "undefined") {
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).dataLayer.push({
-        event: "lead_form_submit",
-        lead_source: "producto",
-        lead_producto: product.name,
-      })
-    }
+    trackEvent("lead_form_submit", {
+      lead_source: "producto",
+      lead_producto: selectedProduct.name,
+    })
     setDownloading(false)
     setModalOpen(false)
     // Ficha con link propio (SharePoint) o redirección a biblioteca
-    window.open(product.fichaUrl || "https://www.htochile.cl/biblioteca-tecnica", "_blank")
+    window.open(selectedProduct.fichaUrl || "https://www.htochile.cl/biblioteca-tecnica", "_blank")
   }
 
   return (

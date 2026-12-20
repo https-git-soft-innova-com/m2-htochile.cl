@@ -4,12 +4,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { whatsappUrl } from "@/lib/site-data"
-
-declare global {
-  interface Window {
-    dataLayer: Record<string, unknown>[]
-  }
-}
+import { trackEvent } from "@/lib/tracking"
 
 const rotatingLabels = [
   "Contactar un Agente",
@@ -59,9 +54,7 @@ export function WhatsappButton() {
   }, [])
 
   function handleClick() {
-    window.dataLayer = window.dataLayer || []
-    window.dataLayer.push({
-      event: "whatsapp_click",
+    trackEvent("whatsapp_click", {
       whatsapp_section: sectionFromPath(pathname),
       whatsapp_page: pathname,
     })
