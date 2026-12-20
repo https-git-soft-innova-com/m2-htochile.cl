@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { whatsappUrl } from "@/lib/site-data"
+import { trackEvent } from "@/lib/tracking"
 import { BibliotecaModal, type BibliotecaFormData } from "@/components/biblioteca-modal"
 import emailjs from "@emailjs/browser"
 
@@ -125,9 +126,7 @@ export function DocSearch({ compact = false }: { compact?: boolean }) {
     }
 
     // GTM: lead form submit event
-    window.dataLayer = window.dataLayer || []
-    window.dataLayer.push({
-      event: "lead_form_submit",
+    trackEvent("lead_form_submit", {
       lead_source: "biblioteca_tecnica",
       lead_empresa: data.empresa,
       lead_documento: pendingUrl,
@@ -138,9 +137,7 @@ export function DocSearch({ compact = false }: { compact?: boolean }) {
     // 3. Descargar el documento
     if (pendingUrl) {
       // GTM: document download event
-      window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({
-        event: "doc_download",
+      trackEvent("doc_download", {
         doc_key: pendingUrl,
       })
       window.open(`/api/docs/download?key=${encodeURIComponent(pendingUrl)}`, "_blank")
