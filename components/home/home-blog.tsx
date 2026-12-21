@@ -4,9 +4,10 @@ import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 import { BlogCard } from "@/components/blog-card"
-import { blogPosts } from "@/lib/site-data"
+import { getLatestBlogPosts } from "@/lib/blog-feed"
 
-export function HomeBlog() {
+export async function HomeBlog() {
+  const posts = await getLatestBlogPosts()
   return (
     <section className="bg-background py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -16,8 +17,8 @@ export function HomeBlog() {
           description="Conocimiento, tendencias y casos de éxito de la industria de instrumentación y automatización."
         />
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {blogPosts.slice(0, 3).map((post, i) => (
-            <Reveal key={post.slug} delay={i * 0.08}>
+          {posts.map((post, i) => (
+            <Reveal key={post.href} delay={i * 0.08}>
               <BlogCard post={post} />
             </Reveal>
           ))}

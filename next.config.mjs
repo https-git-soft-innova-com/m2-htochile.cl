@@ -9,6 +9,14 @@ const nextConfig = {
         protocol: "https",
         hostname: "blog.htochile.cl",
       },
+      {
+        protocol: "https",
+        hostname: "htochile.cl",
+      },
+      {
+        protocol: "https",
+        hostname: "www.htochile.cl",
+      },
     ],
     unoptimized: true,
   },
