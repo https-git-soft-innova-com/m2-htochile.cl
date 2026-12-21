@@ -10,6 +10,7 @@ import { BibliotecaModal, type BibliotecaFormData } from "@/components/bibliotec
 import { useState } from "react"
 import emailjs from "@emailjs/browser"
 import { trackEvent } from "@/lib/tracking"
+import { openDocIfValid, DOC_DOWNLOAD_ERROR } from "@/lib/doc-download"
 
 const EMAILJS_SERVICE = "service_6dqm8o9"
 const EMAILJS_TEMPLATE = "template_57cl8wb"
@@ -21,6 +22,7 @@ export function ProductDetail() {
   const product = products.find((p) => p.slug === slug)
   const [modalOpen, setModalOpen] = useState(false)
   const [downloading, setDownloading] = useState(false)
+  const [downloadError, setDownloadError] = useState("")
 
   if (!product) {
     return (
@@ -69,8 +71,12 @@ export function ProductDetail() {
     setModalOpen(false)
 
     if (product.documentKey) {
+      const ok = await openDocIfValid(product.documentKey)
+      if (!ok) {
+        setDownloadError(DOC_DOWNLOAD_ERROR)
+        return
+      }
       trackEvent("doc_download", { doc_key: product.documentKey })
-      window.open(`/api/docs/download?key=${encodeURIComponent(product.documentKey)}`, "_blank")
       return
     }
 
@@ -131,7 +137,10 @@ export function ProductDetail() {
                 <Button
                   size="lg"
                   className="gap-2 bg-accent text-white hover:bg-accent/90"
-                  onClick={() => setModalOpen(true)}
+                  onClick={() => {
+                    setDownloadError("")
+                    setModalOpen(true)
+                  }}
                 >
                   <Download className="size-4" />
                   Descargar Ficha Técnica
@@ -147,6 +156,11 @@ export function ProductDetail() {
                   </a>
                 </Button>
               </div>
+              {downloadError && (
+                <p role="alert" className="mt-3 text-sm font-medium text-red-600">
+                  {downloadError}
+                </p>
+              )}
 
               <p className="mt-4 text-xs text-muted-foreground">
                 Industria recomendada: {product.industry}

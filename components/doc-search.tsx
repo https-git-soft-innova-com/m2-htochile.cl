@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { whatsappUrl } from "@/lib/site-data"
 import { trackEvent } from "@/lib/tracking"
+import { openDocIfValid, DOC_DOWNLOAD_ERROR } from "@/lib/doc-download"
 import { BibliotecaModal, type BibliotecaFormData } from "@/components/biblioteca-modal"
 import emailjs from "@emailjs/browser"
 
@@ -44,6 +45,7 @@ export function DocSearch({ compact = false }: { compact?: boolean }) {
   const [pendingUrl, setPendingUrl] = useState("")
   const [page, setPage] = useState(1)
   const [downloading, setDownloading] = useState(false)
+  const [downloadError, setDownloadError] = useState("")
 
   useEffect(() => {
     // El formulario se muestra SIEMPRE en cada descarga (regla de negocio)
@@ -91,6 +93,7 @@ export function DocSearch({ compact = false }: { compact?: boolean }) {
     : results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
   function handleDownload(url: string, key: string) {
+    setDownloadError("")
     setPendingUrl(key)
     setModalOpen(true)
   }
@@ -136,12 +139,15 @@ export function DocSearch({ compact = false }: { compact?: boolean }) {
     setDownloading(false)
     // 3. Descargar el documento
     if (pendingUrl) {
-      // GTM: document download event
-      trackEvent("doc_download", {
-        doc_key: pendingUrl,
-      })
-      window.open(`/api/docs/download?key=${encodeURIComponent(pendingUrl)}`, "_blank")
+      const key = pendingUrl
       setPendingUrl("")
+      const ok = await openDocIfValid(key)
+      if (!ok) {
+        setDownloadError(DOC_DOWNLOAD_ERROR)
+        return
+      }
+      // GTM: document download event (solo si la descarga funcionó)
+      trackEvent("doc_download", { doc_key: key })
     }
   }
 
@@ -177,6 +183,11 @@ export function DocSearch({ compact = false }: { compact?: boolean }) {
         {/* Filtros eliminados — se busca por texto libre */}
 
         {/* Resultados */}
+        {downloadError && (
+          <p role="alert" className="mt-5 text-sm font-medium text-red-600">
+            {downloadError}
+          </p>
+        )}
         <div className="mt-5 space-y-3">
           {loading && (
             <div className="flex items-center justify-center py-10">
