@@ -26,6 +26,13 @@ const cookies = [
     duracion: "Hasta 2 años",
   },
   {
+    nombre: "hto_segmento",
+    proveedor: "HTO Chile",
+    finalidad: "Identificar visitas del segmento distribuidores",
+    categoria: "Analítica",
+    duracion: "12 meses",
+  },
+  {
     nombre: "_fbp",
     proveedor: "Meta",
     finalidad: "Medir y mostrar publicidad",

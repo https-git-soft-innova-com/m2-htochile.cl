@@ -78,7 +78,7 @@ export function clearTrackingCookies() {
   const names = document.cookie
     .split(";")
     .map((c) => c.split("=")[0].trim())
-    .filter((n) => n === "_ga" || n.startsWith("_ga_") || n === "_fbp")
+    .filter((n) => n === "_ga" || n.startsWith("_ga_") || n === "_fbp" || n === "hto_segmento")
   const parts = window.location.hostname.split(".")
   const domains = [""]
   for (let i = 0; i < parts.length - 1; i++) domains.push("." + parts.slice(i).join("."))
