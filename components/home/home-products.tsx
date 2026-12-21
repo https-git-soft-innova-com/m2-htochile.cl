@@ -8,7 +8,7 @@ import { ProductCard } from "@/components/product-card"
 import { products } from "@/lib/site-data"
 
 const FEATURED_SLUGS = [
-  "manguera-hidraulica-alta-presion",
+  "manguera-hidraulica-r2",
   "prensa-hidraulica-phv65tfp",
   "manguera-pvc-succion",
   "conexiones-jic-acero",
