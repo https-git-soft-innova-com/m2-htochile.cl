@@ -1,13 +1,13 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Clock } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { type BlogPost } from "@/lib/site-data"
+import { type BlogCardData } from "@/lib/blog-feed"
 
-export function BlogCard({ post }: { post: BlogPost }) {
+export function BlogCard({ post }: { post: BlogCardData }) {
   return (
     <Link
-      href={`https://blog.htochile.cl/posts/${post.slug}`}
+      href={post.href}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg hover:shadow-[var(--brand)]/5"
     >
       <div className="relative aspect-video overflow-hidden">
@@ -18,17 +18,15 @@ export function BlogCard({ post }: { post: BlogPost }) {
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <Badge className="absolute left-3 top-3 bg-accent text-white hover:bg-accent">
-          {post.category}
-        </Badge>
+        {post.category && (
+          <Badge className="absolute left-3 top-3 bg-accent text-white hover:bg-accent">
+            {post.category}
+          </Badge>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span>{post.date}</span>
-          <span className="flex items-center gap-1">
-            <Clock className="size-3" />
-            {post.readTime}
-          </span>
+          <span>{post.dateLabel}</span>
         </div>
         <h3 className="mt-2 text-lg font-semibold leading-snug text-foreground">
           {post.title}

@@ -11,6 +11,9 @@ import { FinalCta } from "@/components/final-cta"
 import { ContactSection } from "@/components/contact-section"
 import { ImagePopupModal } from "@/components/image-popup-modal"
 
+// Revalida cada 10 min para que los artículos nuevos del blog aparezcan sin deploy.
+export const revalidate = 600
+
 export default function HomePage() {
   return (
     <>
