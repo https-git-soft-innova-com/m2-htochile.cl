@@ -11,6 +11,7 @@ import {
   writeConsent,
   type ConsentState,
 } from "@/lib/consent"
+import { borrarSegmentoDistribuidor } from "@/lib/tracking"
 import {
   clearTrackingCookies,
   loadGtm,
@@ -73,8 +74,10 @@ export function CookieConsent() {
     const withdrew =
       (previous?.analitica && !analitica) || (previous?.marketing && !marketing)
     if (withdrew) {
-      // Retiro de un consentimiento ya dado: borrar cookies y recargar.
+      // Retiro de un consentimiento ya dado: borrar cookies, avisar y recargar.
       clearTrackingCookies()
+      if (!analitica) borrarSegmentoDistribuidor()
+      window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT))
       window.location.reload()
       return
     }

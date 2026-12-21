@@ -9,10 +9,12 @@ import { HomeDocCenter } from "@/components/home/home-doc-center"
 import { HomeBlog } from "@/components/home/home-blog"
 import { FinalCta } from "@/components/final-cta"
 import { ContactSection } from "@/components/contact-section"
+import { ImagePopupModal } from "@/components/image-popup-modal"
 
 export default function HomePage() {
   return (
     <>
+      <ImagePopupModal />
       <HomeHero />
       <BrandsMarquee />
       <HomeBenefits />
