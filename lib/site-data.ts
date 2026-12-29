@@ -390,10 +390,10 @@ export const products: Product[] = [
     image: "/images/products/manguera-hidraulica-r1.png",
     documentKey: "MANGUERAS HIDRÁULICAS/MODELO MANGUERA HIDRÁULICA R1/FICHA TECNICA MANGUERA HIDRAULICA R1.pdf",
     short:
-      "Manguera hidráulica con una capa de alambre de acero trenzado de alta resistencia para aceites hidráulicos derivados del petróleo.",
+      "Manguera hidráulica con doble capa de alambre de acero trenzado de alta resistencia para aceites hidráulicos derivados del petróleo.",
     specs: [
       { label: "Tubo interior", value: "Caucho sintético resistente a derivados del petróleo" },
-      { label: "Refuerzo", value: "Una capa de alambre de acero trenzado de alta resistencia" },
+      { label: "Refuerzo", value: "Doble capa de alambre de acero trenzado de alta resistencia" },
       { label: "Cubierta exterior", value: "Caucho sintético resistente a derivados del petróleo, a la abrasión, ozono y a la intemperie" },
       { label: "Temperatura", value: "-40 °C a +100 °C" },
       { label: "Tipo de cubierta", value: "Vendada / lisa" },
